@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2024"], "types": ["@cloudflare/workers-types"] },
+  "include": ["**/worker.ts", "partner-kit/src/partner-config.d.ts"],
+  "exclude": ["node_modules", "dist", "vendor"]
+}

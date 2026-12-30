@@ -125,7 +125,7 @@ const PATTERNS: readonly (readonly [Category, RegExp])[] = [
     /\b(ENERGY|ELECTRIC|ELECTRICITY|GAS|POWER)\b|\bEDF\b|\bE\.?ON\b|\bOVO\b|\bSCOTTISH ?POWER\b|\bUTILITA\b|\bUTILITY WAREHOUSE\b/,
   ],
   ["water", /\bWATER\b|\bWATERWORKS\b|\bUNITED UTILITIES\b|\bSEVERN TRENT\b/],
-  ["rent", /\bRENT\b|\bHOUSING\b|\bLETTINGS?\b|\bLANDLORD\b|\bTENANCY\b/],
+  ["rent", /\bRENT\b|\bHOUSING\b|\bHOMES\b|\bLETTINGS?\b|\bLANDLORD\b|\bTENANCY\b/],
   [
     "phone-broadband",
     /\bBROADBAND\b|\bTELECOM|\bMOBILE\b|\bVODAFONE\b|\bEE LIMITED\b|\bBT GROUP\b|\bTALKTALK\b|\bVIRGIN MEDIA\b|\bPLUSNET\b|\bGIFFGAFF\b|\bO2\b/,

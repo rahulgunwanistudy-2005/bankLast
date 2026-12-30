@@ -135,23 +135,26 @@ export function makePlan(input: PlanInput): Outcome {
         a.bill.id.localeCompare(b.bill.id),
     );
 
+  const having = (priority: Bill["priority"]): Bill[] =>
+    input.bills.filter((bill) => bill.priority === priority);
+  const toAsk = having("ask");
+
   const proofs: Record<string, Proof> = Object.fromEntries(
     moves.flatMap(({ bill, state }) => (state === "to-do" ? [] : [[bill.id, { state }]])),
   );
   const verdict = checkStep(TELL_BANK, {
-    rules: { [TELL_BANK]: moves.map(({ bill }) => bill.id) },
+    // An unanswered payment could be the rent, so it holds the bank step closed too.
+    rules: { [TELL_BANK]: [...moves.map(({ bill }) => bill.id), ...toAsk.map(({ id }) => id).sort()] },
     proofs,
     now: 0,
     personChose: input.goAhead ?? false,
   });
 
-  const having = (priority: Bill["priority"]): Bill[] =>
-    input.bills.filter((bill) => bill.priority === priority);
   return {
     kind: "ordered",
     moves,
     bank: { verdict, tellAt, hearsBy: heard },
-    toAsk: having("ask"),
+    toAsk,
     canWait: having("can-wait"),
     letStop: having("let-stop"),
   };

@@ -20,6 +20,19 @@ export function isDay(value: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(toMs(value)) && fromMs(toMs(value)) === value;
 }
 
+/** The wall-clock moment in the UK at a given instant. */
+export function ukMoment(instant: Date): Moment {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/London",
+    dateStyle: "short",
+    timeStyle: "short",
+    hourCycle: "h23",
+  }).format(instant);
+  const [day = "", time = ""] = parts.split(", ");
+  const [hours = "0", minutes = "0"] = time.split(":");
+  return { day, minutes: Number(hours) * 60 + Number(minutes) };
+}
+
 export const addDays = (day: Day, count: number): Day => fromMs(toMs(day) + count * DAY_MS);
 export const daysBetween = (from: Day, to: Day): number => Math.round((toMs(to) - toMs(from)) / DAY_MS);
 

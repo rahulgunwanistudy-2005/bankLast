@@ -33,9 +33,9 @@ function unpaidBills(input: PlanInput, plan: Plan): string[] {
   return [...unpaid];
 }
 
-test(`no vital bill is left unpaid in ${RUNS} households`, () => {
+test(`no vital bill is left unpaid in ${RUNS} households`, async () => {
   const seen = { households: 0, withFallback: 0, waits: 0 };
-  fc.assert(
+  await fc.assert(
     fc.property(household, (input) => {
       const plan = planFor(input);
       seen.households++;
@@ -50,21 +50,21 @@ test(`no vital bill is left unpaid in ${RUNS} households`, () => {
   console.log(JSON.stringify(seen));
 });
 
-test("the bank step opens only when every vital bill is confirmed", () => {
-  fc.assert(
+test("the bank step opens only when every vital bill is confirmed and every unknown one is answered", async () => {
+  await fc.assert(
     fc.property(household, (input) => {
-      const { moves, bank } = planFor(input);
+      const { moves, bank, toAsk } = planFor(input);
       const allConfirmed = moves.every(
         ({ bill: vital }) => input.confirmations[vital.id]?.state === "confirmed",
       );
-      assert.equal(bank.verdict.open, allConfirmed);
+      assert.equal(bank.verdict.open, allConfirmed && toAsk.length === 0);
     }),
     { numRuns: 2_000 },
   );
 });
 
-test("she can always go ahead", () => {
-  fc.assert(
+test("she can always go ahead", async () => {
+  await fc.assert(
     fc.property(household, (input) =>
       assert.equal(planFor({ ...input, goAhead: true }).bank.verdict.open, true),
     ),
@@ -72,15 +72,15 @@ test("she can always go ahead", () => {
   );
 });
 
-test("a joint account needs no plan", () => {
-  fc.assert(
+test("a joint account needs no plan", async () => {
+  await fc.assert(
     fc.property(household, (input) => assert.equal(makePlan({ ...input, account: "joint" }).kind, "joint")),
     { numRuns: 500 },
   );
 });
 
-test("the same household always gets the same plan, in any order", () => {
-  fc.assert(
+test("the same household always gets the same plan, in any order", async () => {
+  await fc.assert(
     fc.property(household, (input) => {
       const { toAsk, canWait, letStop, ...plan } = planFor(input);
       const {
@@ -99,7 +99,7 @@ test("the same household always gets the same plan, in any order", () => {
   );
 });
 
-test("adding a bill never makes an unsafe plan look safe", () => {
+test("adding a bill never makes an unsafe plan look safe", async () => {
   const withExtra = household.chain((input) =>
     fc.record({
       input: fc.constant(input),
@@ -111,7 +111,7 @@ test("adding a bill never makes an unsafe plan look safe", () => {
     const plan = planFor(input);
     return plan.bank.tellAt.day === input.now.day && plan.moves.every(({ fallback }) => !fallback);
   };
-  fc.assert(
+  await fc.assert(
     fc.property(withExtra, ({ input, extra, lead }) => {
       const more = { ...input, bills: [...input.bills, extra], leadDays: { ...input.leadDays, extra: lead } };
       if (!isSafeNow(input)) assert.equal(isSafeNow(more), false);
@@ -121,8 +121,8 @@ test("adding a bill never makes an unsafe plan look safe", () => {
   );
 });
 
-test("it never suggests waiting more than two working days", () => {
-  fc.assert(
+test("it never suggests waiting more than two working days", async () => {
+  await fc.assert(
     fc.property(household, (input) => {
       const { tellAt } = planFor(input).bank;
       assert.ok(tellAt.day <= addDays(input.now.day, 6), `${input.now.day} to ${tellAt.day}`);
