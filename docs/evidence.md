@@ -1,10 +1,10 @@
 # Evidence
 
-| Claim | Command | Result | Date |
-| --- | --- | --- | --- |
-| No vital bill is left unpaid without a stated fallback, in 10,000 generated households | `npm test` | 0 found. 2,374 households needed a fallback and 624 a short wait | 2026-12-31 |
-| The test catches a broken solver | Allow a one-day gap in `engine/order.ts`, then `npm test` | The test fails, as it should | 2026-12-31 |
-| Notification times match the service's published table, all seven days | `npm test` | Match | 2026-12-31 |
+| Claim                                                                                  | Command                                                   | Result                                                           | Date       |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------- | ---------- |
+| No vital bill is left unpaid without a stated fallback, in 10,000 generated households | `npm test`                                                | 0 found. 2,374 households needed a fallback and 624 a short wait | 2026-12-31 |
+| The test catches a broken solver                                                       | Allow a one-day gap in `engine/order.ts`, then `npm test` | The test fails, as it should                                     | 2026-12-31 |
+| Notification times match the service's published table, all seven days                 | `npm test`                                                | Match                                                            | 2026-12-31 |
 
 ## Banks read by hand on 2026-12-31
 

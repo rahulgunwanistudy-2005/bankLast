@@ -296,7 +296,11 @@ export function findRegularPayments(transactions: Transaction[], today: Day): Re
     const key = `${item.kind} ${payee}`;
     groups.set(key, [...(groups.get(key) ?? []), item]);
   }
-  const lastDay = transactions.reduce((latest, { day }) => (day > latest ? day : latest), "");
+  const lastDay =
+    transactions
+      .map(({ day }) => day)
+      .sort()
+      .at(-1) ?? today;
   const found: RegularPayment[] = [];
   for (const [key, group] of groups) {
     for (const cluster of splitByAmount(group)) {
