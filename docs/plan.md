@@ -6,12 +6,12 @@ Move the bills first. Then tell the bank.
 
 ## Shape
 
-| Origin | What it is | Server |
-| --- | --- | --- |
-| Bank Last | Her workspace, the engine and the front agent | One Worker: static files and a capped model proxy. It never sees a statement. |
-| Larkmoor Energy (demo) | Moves the electricity bill | Partner kit, one Durable Object per request |
-| Osier Street Homes (demo) | Moves the rent | Same kit, second configuration |
-| Pennant Vale Bank (demo) | Hears last, then lists what it cancelled | Same kit, third configuration |
+| Origin                    | What it is                                    | Server                                                                        |
+| ------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------- |
+| Bank Last                 | Her workspace, the engine and the front agent | One Worker: static files and a capped model proxy. It never sees a statement. |
+| Larkmoor Energy (demo)    | Moves the electricity bill                    | Partner kit, one Durable Object per request                                   |
+| Osier Street Homes (demo) | Moves the rent                                | Same kit, second configuration                                                |
+| Pennant Vale Bank (demo)  | Hears last, then lists what it cancelled      | Same kit, third configuration                                                 |
 
 ```
 engine/          pure functions: statement, triage, order. No clock, network or model.
